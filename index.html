@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM — Pharma Redistribution, Inventory &amp; Sustainability Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <header class="landing-nav">
+    <a href="index.html" class="landing-brand" style="text-decoration:none;">
+      <img src="assets/images/prism-logo.svg" alt="PRISM Logo" width="36" height="36" />
+      <div>
+        <div>PRISM</div>
+        <div style="font-size:11px;font-weight:600;color:#16A6A1;">LSHCPS | Medicine Expiry &amp; Safe Disposal</div>
+      </div>
+    </a>
+    <nav class="flex-gap">
+      <a href="#features" class="btn btn-ghost">Features</a>
+      <a href="#how-it-works" class="btn btn-ghost">Workflow</a>
+      <a href="#stakeholders" class="btn btn-ghost">Stakeholders</a>
+      <a href="register-org.html" class="btn btn-outline">Register Org</a>
+      <a href="register.html" class="btn btn-outline">User Sign Up</a>
+      <a href="login.html" class="btn btn-primary">Login</a>
+    </nav>
+  </header>
+
+  <section class="landing-hero">
+    <div class="landing-hero-inner">
+      <div>
+        <span class="hero-pill">LSHCPS · Healthcare Sustainability &amp; Compliance Platform</span>
+        <h1>Eliminate Preventable Medicine Expiry Loss &amp; Ensure Safe Bio-Disposal</h1>
+        <p>
+          PRISM (Pharma Redistribution, Inventory &amp; Sustainability Management) connects hospitals,
+          pharmaceutical manufacturers, licensed disposal agencies, and compliance administrators in a unified
+          lifecycle workspace—from inventory registration to redistribution, quarantine, and certified disposal.
+        </p>
+        <div class="flex-gap">
+          <a href="login.html" class="btn btn-secondary btn-lg">Launch Demo Portal (Login)</a>
+          <a href="register.html" class="btn btn-outline btn-lg" style="background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.35);">Create Demo Account</a>
+        </div>
+        <div style="margin-top:18px;font-size:12.5px;color:#BBD6F0;">
+          <strong>Frontend Simulation Notice:</strong> Runs 100% locally in your browser using <code>localStorage</code>,
+          <code>sessionStorage</code>, and <code>IndexedDB</code>. No external server, real regulatory API, or live payments are connected.
+        </div>
+      </div>
+      <div class="card" style="color:#1B2838;padding:22px;">
+        <h3 style="margin-bottom:12px;">Live Browser Workspace Snapshot</h3>
+        <div class="grid-2" id="landingSnapshot" style="gap:12px;">
+          <div class="kpi-card">
+            <div class="kpi-label">Active Batches</div>
+            <div class="kpi-value" id="snapBatches">—</div>
+            <div class="kpi-sub">Tracked in browser</div>
+          </div>
+          <div class="kpi-card kpi-teal">
+            <div class="kpi-label">Organizations</div>
+            <div class="kpi-value" id="snapOrgs">—</div>
+            <div class="kpi-sub">Multi-stakeholder</div>
+          </div>
+          <div class="kpi-card kpi-warning">
+            <div class="kpi-label">Near Expiry</div>
+            <div class="kpi-value" id="snapNear">—</div>
+            <div class="kpi-sub">180 / 90 / 30-day bands</div>
+          </div>
+          <div class="kpi-card kpi-success">
+            <div class="kpi-label">Value Recovered</div>
+            <div class="kpi-value" id="snapRecovered">—</div>
+            <div class="kpi-sub">Returns + Marketplace</div>
+          </div>
+        </div>
+        <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#5A6B7F;">
+          <span>9 Pre-configured Role Accounts Ready</span>
+          <a href="login.html">View Credentials →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="landing-section">
+    <h2 style="font-size:26px;margin-bottom:6px;">Core Lifecycle Capabilities</h2>
+    <p class="text-muted mb-3">Every module reads and writes to the same centralized browser data store for full cross-stakeholder traceability.</p>
+    <div class="grid-3">
+      <div class="feature-card">
+        <h3>⏳ Automated Expiry Bands</h3>
+        <p class="text-muted">JavaScript Date engine classifies stock into 180-Day, 90-Day, 30-Day, and Expired bands on every load and auto-assigns Returnable vs. Marketplace queues.</p>
+      </div>
+      <div class="feature-card">
+        <h3>↩️ Manufacturer Returns</h3>
+        <p class="text-muted">End-to-end return workflow from hospital submission to manufacturer approval, pickup scheduling, transit, GMP quality inspection, and redistribution credit.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🏥 Non-Returnable Marketplace</h3>
+        <p class="text-muted">Hospital-to-hospital discovery and contact sharing for near-expiry non-returnable stock—explicitly without online financial transactions.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⚠️ Damage &amp; 48h Quarantine</h3>
+        <p class="text-muted">Upload JPG/PNG/PDF evidence stored in IndexedDB, enforce 48-hour compliance timers with 12-hour alerts, and isolate compromised batches.</p>
+      </div>
+      <div class="feature-card">
+        <h3>♻️ Waste Disposal &amp; Certificates</h3>
+        <p class="text-muted">Track disposal requests from pickup order and bio-waste collection through facility verification, incineration/processing, and printable demo certificates.</p>
+      </div>
+      <div class="feature-card">
+        <h3>📈 Financial Analytics &amp; Audit</h3>
+        <p class="text-muted">Non-double-counted risk valuation, projected expiry loss assumptions, recovered value charts, and an append-only compliance audit trail.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" style="background:#FFFFFF;border-top:1px solid #DCE3EC;border-bottom:1px solid #DCE3EC;">
+    <div class="landing-section">
+      <h2 style="font-size:26px;margin-bottom:6px;">How PRISM Works</h2>
+      <p class="text-muted mb-3">Closed-loop pharmaceutical accountability from receiving bay to safe resolution.</p>
+      <div class="grid-4">
+        <div class="feature-card">
+          <div class="step-badge">1</div>
+          <h4>Register &amp; Classify</h4>
+          <p class="text-muted">Hospitals log batch, expiry, unit price, and return eligibility. PRISM computes days remaining and assigns the right queue.</p>
+        </div>
+        <div class="feature-card">
+          <div class="step-badge">2</div>
+          <h4>Return or Redistribute</h4>
+          <p class="text-muted">Eligible near-expiry items route to Manufacturer Returns; non-returnable active items list on the Marketplace for peer hospitals.</p>
+        </div>
+        <div class="feature-card">
+          <div class="step-badge">3</div>
+          <h4>Quarantine &amp; Inspect</h4>
+          <p class="text-muted">Damaged or excursion batches enter 48-hour quarantine or Damage Review. Failed inspections automatically route to disposal.</p>
+        </div>
+        <div class="feature-card">
+          <div class="step-badge">4</div>
+          <h4>Dispose &amp; Certify</h4>
+          <p class="text-muted">Licensed disposal agencies collect, verify, and process waste, issuing printable simulated disposal certificates and audit logs.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stakeholders" class="landing-section">
+    <h2 style="font-size:26px;margin-bottom:6px;">Stakeholder Portals &amp; Roles</h2>
+    <p class="text-muted mb-3">Dedicated role-based navigation and dashboards for all four healthcare ecosystem participants.</p>
+    <div class="grid-4">
+      <div class="card card-body">
+        <h4>Hospital Team</h4>
+        <ul class="text-muted" style="font-size:13px;">
+          <li>Inventory Manager</li>
+          <li>Pharmacist</li>
+          <li>Store Staff</li>
+          <li>Compliance Officer</li>
+        </ul>
+      </div>
+      <div class="card card-body">
+        <h4>Manufacturer</h4>
+        <ul class="text-muted" style="font-size:13px;">
+          <li>Return Manager</li>
+          <li>Quality Inspector</li>
+        </ul>
+      </div>
+      <div class="card card-body">
+        <h4>Disposal Agency</h4>
+        <ul class="text-muted" style="font-size:13px;">
+          <li>Collection Operator</li>
+          <li>Disposal Facility Operator</li>
+        </ul>
+      </div>
+      <div class="card card-body">
+        <h4>Platform Governance</h4>
+        <ul class="text-muted" style="font-size:13px;">
+          <li>System Administrator</li>
+          <li>Audit &amp; Master Data Control</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background:#0E2742;color:#CBD5E1;padding:24px 5%;text-align:center;font-size:12.5px;">
+    <div><strong>PRISM</strong> — Pharma Redistribution, Inventory &amp; Sustainability Management · Theme: <strong>LSHCPS | Medicine Expiry &amp; Safe Disposal</strong></div>
+    <div style="margin-top:6px;opacity:0.8;">Pure HTML5, CSS3 &amp; Vanilla JavaScript Frontend Demonstration · Simulated Workflows &amp; Certificates Only</div>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/expiry.js"></script>
+  <script>
+    (function () {
+      const state = PRISM.Storage.init();
+      PRISM.ExpiryEngine.refreshAll();
+      const summary = PRISM.ExpiryEngine.getSummaryCounts();
+      const recoveredReturns = state.returnRequests
+        .filter((r) => r.status === 'Redistributed')
+        .reduce((acc, r) => acc + (Number(r.recoveredValue) || 0), 0);
+      const recoveredMkt = (state.marketplaceTransactions || [])
+        .reduce((acc, t) => acc + (Number(t.recoveredValue) || 0), 0);
+
+      document.getElementById('snapBatches').textContent = String(summary.totalActive);
+      document.getElementById('snapOrgs').textContent = String(state.organizations.length);
+      document.getElementById('snapNear').textContent = String(summary.approachingExpiry);
+      document.getElementById('snapRecovered').textContent = PRISM.Utils.formatCurrency(recoveredReturns + recoveredMkt);
+    })();
+  </script>
+</body>
+</html>

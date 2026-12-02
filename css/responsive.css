@@ -1,0 +1,58 @@
+/* ==========================================================================
+   PRISM — Responsive Breakpoints (Laptop, Tablet, Mobile)
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .landing-hero-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+  .app-shell.mobile-nav-open .sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+  .main-wrap,
+  .app-shell.sidebar-collapsed .main-wrap {
+    margin-left: 0;
+  }
+  .grid-2,
+  .form-grid,
+  .form-grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .topbar {
+    padding: 0 14px;
+  }
+  .main-content {
+    padding: 16px 14px;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid-4,
+  .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .profile-meta {
+    display: none;
+  }
+  .dropdown-panel {
+    width: calc(100vw - 24px);
+    right: -6px;
+  }
+  .landing-hero h1 {
+    font-size: 26px;
+  }
+}

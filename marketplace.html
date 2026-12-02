@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicine Marketplace — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div id="pageContent">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Near-Expiry Medicine Marketplace</h1>
+          <p class="page-desc">Inter-hospital discovery &amp; contact sharing for non-returnable near-expiry stock. No online payments or financial checkout.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="createListingBtn">+ Create Marketplace Listing</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-item">
+          <label for="mktSearch">Search Product / Batch / Hospital</label>
+          <input type="text" id="mktSearch" class="form-control" placeholder="Search..." />
+        </div>
+        <div class="filter-item">
+          <label for="mktFilterBand">Expiry Band</label>
+          <select id="mktFilterBand" class="form-select">
+            <option value="">All Bands</option>
+            <option value="180-Day Band">180-Day Band</option>
+            <option value="90-Day Band">90-Day Band</option>
+            <option value="30-Day Band">30-Day Band</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label for="mktFilterMfg">Manufacturer</label>
+          <select id="mktFilterMfg" class="form-select"></select>
+        </div>
+        <div class="filter-item">
+          <label for="mktFilterLoc">Location</label>
+          <select id="mktFilterLoc" class="form-select"></select>
+        </div>
+      </div>
+
+      <div class="table-wrap mb-3">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Product / Batch</th>
+              <th>Manufacturer</th>
+              <th>Available Qty</th>
+              <th>Expiry &amp; Band</th>
+              <th>Hospital &amp; Location</th>
+              <th>Contact Info</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="marketplaceTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">Recorded Inter-Hospital Transfers &amp; Allocations</h3>
+            <p class="card-subtitle">Transferred value feeds directly into Financial Analytics (Recovered Value Through Marketplace)</p>
+          </div>
+        </div>
+        <div class="table-wrap" style="border:none;border-radius:0;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Tx ID</th>
+                <th>Product / Batch</th>
+                <th>Receiving Facility</th>
+                <th>Qty Transferred</th>
+                <th>Recovered Value</th>
+                <th>Recorded At</th>
+              </tr>
+            </thead>
+            <tbody id="marketplaceTxBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/expiry.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/marketplace.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', PRISM.MarketplacePage.initMarketplacePage);</script>
+</body>
+</html>

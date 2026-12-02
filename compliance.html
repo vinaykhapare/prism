@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance &amp; Audit Logs — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div id="pageContent">
+      <div class="page-header no-print">
+        <div>
+          <h1 class="page-title">Compliance &amp; Append-Only Audit Trail</h1>
+          <p class="page-desc">Immutable in-app operational history across inventory, expiry, returns, damage, quarantine, disposal, and certificates.</p>
+        </div>
+        <div class="flex-gap">
+          <span class="badge badge-teal" id="audTotalCount">0 events</span>
+          <button type="button" class="btn btn-outline" id="audExportJsonBtn">Export JSON</button>
+          <button type="button" class="btn btn-primary" id="audPrintBtn">🖨️ Print Audit Report</button>
+        </div>
+      </div>
+
+      <div class="print-only mb-3">
+        <h2>PRISM — Compliance &amp; Audit Report</h2>
+        <p>Generated locally from browser storage (Simulated Demonstration Environment)</p>
+      </div>
+
+      <div class="filter-bar no-print">
+        <div class="filter-item">
+          <label for="audSearchBatch">Batch / Record ID / Keyword</label>
+          <input type="text" id="audSearchBatch" class="form-control" placeholder="e.g., MN-CEF-5104 or RET-2001" />
+        </div>
+        <div class="filter-item">
+          <label for="audFromDate">From Date</label>
+          <input type="date" id="audFromDate" class="form-control" />
+        </div>
+        <div class="filter-item">
+          <label for="audToDate">To Date</label>
+          <input type="date" id="audToDate" class="form-control" />
+        </div>
+        <div class="filter-item">
+          <label for="audFilterUser">User</label>
+          <select id="audFilterUser" class="form-select"></select>
+        </div>
+        <div class="filter-item">
+          <label for="audFilterAction">Event Type</label>
+          <select id="audFilterAction" class="form-select"></select>
+        </div>
+        <div class="filter-item">
+          <label for="audFilterModule">Module</label>
+          <select id="audFilterModule" class="form-select"></select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Audit ID</th>
+              <th>Timestamp</th>
+              <th>User &amp; Organization</th>
+              <th>Module</th>
+              <th>Action</th>
+              <th>Previous Value</th>
+              <th>New Value</th>
+              <th>Related ID</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/expiry.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/compliance.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', PRISM.CompliancePage.initCompliancePage);</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Financial Analytics — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div id="pageContent">
+      <div class="page-header no-print">
+        <div>
+          <h1 class="page-title">Financial Analytics &amp; Expiry Loss Forecasting</h1>
+          <p class="page-desc">Non-double-counted risk valuation, configurable expiry risk assumptions, recovery tracking, and interactive charts.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="printAnalyticsBtn">🖨️ Print Financial Summary</button>
+      </div>
+
+      <div class="card card-body mb-3 no-print">
+        <div class="flex-between">
+          <div>
+            <h4 style="margin:0 0 4px 0;">Projected Expiry Loss — Configurable Risk Assumptions</h4>
+            <p class="text-muted" style="margin:0;font-size:12.5px;">Projected Expiry Loss = (180d Risk × W₁) + (90d Risk × W₂) + (30d Risk × W₃). Distinct from Actual Expired Loss.</p>
+          </div>
+          <div class="flex-gap">
+            <label style="font-size:12px;">180d % <input type="number" id="w180" min="0" max="100" class="form-control" style="width:72px;display:inline-block;" /></label>
+            <label style="font-size:12px;">90d % <input type="number" id="w90" min="0" max="100" class="form-control" style="width:72px;display:inline-block;" /></label>
+            <label style="font-size:12px;">30d % <input type="number" id="w30" min="0" max="100" class="form-control" style="width:72px;display:inline-block;" /></label>
+            <button type="button" class="btn btn-sm btn-secondary" id="applyAssumptionsBtn">Recalculate</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="analyticsKpiGrid"></div>
+
+      <div class="grid-2 mb-3">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Expiry Risk Distribution (₹)</h3></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chartRiskDist"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Active Inventory Value by Manufacturer (₹)</h3></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chartByMfg"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Monthly Manufacturer Returns (₹)</h3></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chartMonthlyReturns"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Monthly Disposal Value (₹)</h3></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chartMonthlyDisposal"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Financial Recovery vs. Loss (₹)</h3></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chartRecovery"></canvas></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Inventory Status Distribution (Batches)</h3></div>
+          <div class="card-body"><div class="chart-box"><canvas id="chartStatusDist"></canvas></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/expiry.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/analytics.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', PRISM.AnalyticsPage.initAnalyticsPage);</script>
+</body>
+</html>

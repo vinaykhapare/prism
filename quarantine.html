@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quarantine Management — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div id="pageContent">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Quarantine Management (48-Hour Compliance)</h1>
+          <p class="page-desc">Isolate suspect batches with a 48-hour compliance timer and 12-hour alert checkpoints.</p>
+        </div>
+        <div class="flex-gap">
+          <label class="checkbox-inline" style="background:#fff;border:1px solid #DCE3EC;padding:7px 12px;border-radius:6px;">
+            <input type="checkbox" id="quarantineTestModeToggle" />
+            <span>Demo Test Mode (48s / 12s intervals)</span>
+          </label>
+          <button type="button" class="btn btn-warning" id="newQuarantineBtn">+ Quarantine Batch</button>
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <span><strong>Timer Scope Note:</strong> Standard business rule is 48 hours with 12-hour alerts. Demo Test Mode accelerates intervals to 48s / 12s for live evaluation. Browser alerts are computed only while PRISM is open in the browser.</span>
+      </div>
+
+      <div class="kpi-grid" id="quarantineKpiGrid"></div>
+
+      <div class="tabs" id="quarantineTabs">
+        <button type="button" class="tab-btn active" data-tab="ACTIVE">Active Cases</button>
+        <button type="button" class="tab-btn" data-tab="OVERDUE">Overdue Cases</button>
+        <button type="button" class="tab-btn" data-tab="HISTORY">Quarantine History</button>
+        <button type="button" class="tab-btn" data-tab="ALL">All Cases</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Case ID</th>
+              <th>Product &amp; Batch</th>
+              <th>Reason</th>
+              <th>Officer / Initiator</th>
+              <th>Compliance Countdown</th>
+              <th>Status</th>
+              <th>Started</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="quarantineTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/expiry.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quarantine.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', PRISM.QuarantinePage.initQuarantinePage);</script>
+</body>
+</html>

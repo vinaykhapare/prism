@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disposal Agency Portal — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div id="pageContent">
+      <div class="page-header no-print">
+        <div>
+          <h1 class="page-title">Disposal Agency Operations Portal</h1>
+          <p class="page-desc">Collection Operator &amp; Disposal Facility Operator workflow: schedule pickups, record collection, verify at facility, process waste, and issue simulated certificates.</p>
+        </div>
+      </div>
+
+      <div class="kpi-grid no-print" id="agencyKpiGrid"></div>
+
+      <div class="tabs no-print" id="agencyTabs">
+        <button type="button" class="tab-btn active" data-tab="ALL">All Requests</button>
+        <button type="button" class="tab-btn" data-tab="PICKUP">Pickup &amp; Scheduling</button>
+        <button type="button" class="tab-btn" data-tab="TRANSIT">Collected &amp; In Transit</button>
+        <button type="button" class="tab-btn" data-tab="FACILITY">Facility Processing</button>
+        <button type="button" class="tab-btn" data-tab="CLOSED">Closed / Rejected</button>
+      </div>
+
+      <div class="table-wrap no-print">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Disposal ID</th>
+              <th>Hospital</th>
+              <th>Product &amp; Batch</th>
+              <th>Waste Category</th>
+              <th>Priority</th>
+              <th>Status</th>
+              <th>Workflow Actions</th>
+            </tr>
+          </thead>
+          <tbody id="agencyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/expiry.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/disposal.js"></script>
+  <script src="js/disposal-agency.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', PRISM.DisposalAgencyPortal.initDisposalAgencyPortal);</script>
+</body>
+</html>

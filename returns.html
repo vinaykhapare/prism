@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manufacturer Returns — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/tables.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <div id="pageContent">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Manufacturer Return Requests</h1>
+          <p class="page-desc">Submit returnable near-expiry batches, upload supporting documents, and track manufacturer pickup &amp; QA inspection.</p>
+        </div>
+        <div class="flex-gap">
+          <span class="badge badge-teal">Returnable Queue: <span id="returnableQueueCount">0</span></span>
+          <button type="button" class="btn btn-primary" id="createReturnBtn">+ Create Return Request</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-item">
+          <label for="retSearch">Search Request / Product / Batch</label>
+          <input type="text" id="retSearch" class="form-control" placeholder="Search..." />
+        </div>
+        <div class="filter-item">
+          <label for="retFilterStatus">Status</label>
+          <select id="retFilterStatus" class="form-select">
+            <option value="">All Statuses</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Under Review">Under Review</option>
+            <option value="Approved">Approved</option>
+            <option value="Rejected">Rejected</option>
+            <option value="Pickup Scheduled">Pickup Scheduled</option>
+            <option value="In Transit">In Transit</option>
+            <option value="Received">Received</option>
+            <option value="Inspection Pending">Inspection Pending</option>
+            <option value="Inspection Passed">Inspection Passed</option>
+            <option value="Inspection Failed">Inspection Failed</option>
+            <option value="Redistributed">Redistributed</option>
+            <option value="Sent for Disposal">Sent for Disposal</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Product / Batch</th>
+              <th>Manufacturer</th>
+              <th>Hospital</th>
+              <th>Qty &amp; Value</th>
+              <th>Status</th>
+              <th>Docs</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="returnsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <script src="js/utils.js"></script>
+  <script src="js/fileStore.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notifications.js"></script>
+  <script src="js/expiry.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/returns.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', PRISM.ReturnsPage.initReturnsPage);</script>
+</body>
+</html>

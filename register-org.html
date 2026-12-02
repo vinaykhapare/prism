@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Organization Registration — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card auth-card-wide">
+    <div class="flex-between mb-3">
+      <div class="landing-brand">
+        <img src="assets/images/prism-logo.svg" alt="PRISM Logo" width="34" height="34" />
+        <div>
+          <div style="font-size:18px;font-weight:800;">Organization Registration</div>
+          <div style="font-size:11.5px;color:#16A6A1;">Onboard a Hospital, Manufacturer, or Disposal Agency</div>
+        </div>
+      </div>
+      <div class="flex-gap">
+        <a href="register.html" class="btn btn-sm btn-outline">User Sign Up</a>
+        <a href="login.html" class="btn btn-sm btn-primary">Login</a>
+      </div>
+    </div>
+
+    <div id="orgAlert" class="alert hidden"></div>
+
+    <form id="orgRegForm" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="orgName">Organization Name <span class="req">*</span></label>
+          <input type="text" id="orgName" class="form-control" placeholder="e.g., MetroCare Super Specialty Hospital" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orgType">Organization Type <span class="req">*</span></label>
+          <select id="orgType" class="form-select" required>
+            <option value="Hospital">Hospital</option>
+            <option value="Manufacturer">Manufacturer</option>
+            <option value="Disposal Agency">Disposal Agency</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orgLicense">Demo License / Registration ID</label>
+          <input type="text" id="orgLicense" class="form-control" placeholder="e.g., HOSP-DL-9981" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orgEmail">Official Contact Email <span class="req">*</span></label>
+          <input type="email" id="orgEmail" class="form-control" placeholder="pharmacy@metrocare.demo" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orgPhone">Contact Phone <span class="req">*</span></label>
+          <input type="tel" id="orgPhone" class="form-control" placeholder="+91-11-4567-8900" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="orgCity">City / State <span class="req">*</span></label>
+          <input type="text" id="orgCity" class="form-control" placeholder="e.g., Pune, MH" required />
+        </div>
+        <div class="form-group full-span">
+          <label class="form-label" for="orgAddress">Facility Address</label>
+          <input type="text" id="orgAddress" class="form-control" placeholder="Street, Wing, Industrial/Medical Zone" />
+        </div>
+      </div>
+
+      <div class="alert alert-info">
+        <span>Note: Newly registered organizations are immediately available in this frontend demo and can also be managed/suspended from the System Administrator portal.</span>
+      </div>
+
+      <div class="form-actions">
+        <a href="index.html" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">Register Organization</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const U = PRISM.Utils;
+      PRISM.Storage.init();
+      const alertEl = document.getElementById('orgAlert');
+
+      document.getElementById('orgRegForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alertEl.classList.add('hidden');
+        const res = PRISM.Auth.registerOrganization({
+          name: document.getElementById('orgName').value,
+          type: document.getElementById('orgType').value,
+          licenseNo: document.getElementById('orgLicense').value,
+          email: document.getElementById('orgEmail').value,
+          phone: document.getElementById('orgPhone').value,
+          city: document.getElementById('orgCity').value,
+          address: document.getElementById('orgAddress').value
+        });
+        if (!res.ok) {
+          alertEl.className = 'alert alert-danger';
+          alertEl.textContent = res.error;
+          return;
+        }
+        alertEl.className = 'alert alert-success';
+        alertEl.innerHTML = `Organization <strong>${U.escapeHtml(res.organization.name)}</strong> registered (ID: <code>${U.escapeHtml(res.organization.id)}</code>). <a href="register.html" style="font-weight:700;margin-left:6px;">Register Users →</a>`;
+        e.target.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

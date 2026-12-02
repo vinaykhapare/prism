@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Registration — PRISM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/forms.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card auth-card-wide">
+    <div class="flex-between mb-3">
+      <div class="landing-brand">
+        <img src="assets/images/prism-logo.svg" alt="PRISM Logo" width="34" height="34" />
+        <div>
+          <div style="font-size:18px;font-weight:800;">User Registration</div>
+          <div style="font-size:11.5px;color:#16A6A1;">Create a Demo Stakeholder Account</div>
+        </div>
+      </div>
+      <div class="flex-gap">
+        <a href="register-org.html" class="btn btn-sm btn-outline">Register Organization</a>
+        <a href="login.html" class="btn btn-sm btn-primary">Login</a>
+      </div>
+    </div>
+
+    <div id="regAlert" class="alert hidden"></div>
+
+    <form id="userRegForm" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="regFullName">Full Name <span class="req">*</span></label>
+          <input type="text" id="regFullName" class="form-control" placeholder="e.g., Dr. Kavita Sharma" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email <span class="req">*</span></label>
+          <input type="email" id="regEmail" class="form-control" placeholder="name@hospital.demo" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regMobile">Mobile Number <span class="req">*</span></label>
+          <input type="tel" id="regMobile" class="form-control" placeholder="+91-98200-00000" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regOrgType">Organization Type <span class="req">*</span></label>
+          <select id="regOrgType" class="form-select" required>
+            <option value="Hospital">Hospital</option>
+            <option value="Manufacturer">Manufacturer</option>
+            <option value="Disposal Agency">Disposal Agency</option>
+            <option value="Administrator">Administrator</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regOrgSelect">Organization <span class="req">*</span></label>
+          <select id="regOrgSelect" class="form-select"></select>
+          <input type="text" id="regOrgCustom" class="form-control hidden" placeholder="Enter new organization name" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regDesignation">Designation <span class="req">*</span></label>
+          <input type="text" id="regDesignation" class="form-control" placeholder="e.g., Senior Pharmacist" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regRole">Assigned Role <span class="req">*</span></label>
+          <select id="regRole" class="form-select" required></select>
+        </div>
+        <div class="form-group"></div>
+        <div class="form-group">
+          <label class="form-label" for="regPassword">Password <span class="req">*</span></label>
+          <input type="password" id="regPassword" class="form-control" placeholder="Min. 6 characters" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regConfirmPassword">Confirm Password <span class="req">*</span></label>
+          <input type="password" id="regConfirmPassword" class="form-control" placeholder="Re-enter password" required />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="index.html" class="btn btn-outline">Cancel</a>
+        <button type="submit" class="btn btn-primary">Create Account</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    (function () {
+      const U = PRISM.Utils;
+      const state = PRISM.Storage.init();
+      const orgTypeEl = document.getElementById('regOrgType');
+      const orgSelectEl = document.getElementById('regOrgSelect');
+      const orgCustomEl = document.getElementById('regOrgCustom');
+      const roleEl = document.getElementById('regRole');
+      const alertEl = document.getElementById('regAlert');
+
+      const rolesByType = {
+        'Hospital': ['Inventory Manager', 'Pharmacist', 'Store Staff', 'Compliance Officer'],
+        'Manufacturer': ['Return Manager', 'Quality Inspector'],
+        'Disposal Agency': ['Collection Operator', 'Disposal Facility Operator'],
+        'Administrator': ['System Administrator']
+      };
+
+      function refreshOrgAndRoles() {
+        const type = orgTypeEl.value;
+        const orgs = state.organizations.filter((o) => o.type === type);
+        orgSelectEl.innerHTML = orgs.map((o) => `<option value="${U.escapeHtml(o.id)}">${U.escapeHtml(o.name)}</option>`).join('')
+          + '<option value="__NEW__">+ Register New Organization Name</option>';
+        orgCustomEl.classList.toggle('hidden', orgSelectEl.value !== '__NEW__');
+
+        const roles = rolesByType[type] || ['Inventory Manager'];
+        roleEl.innerHTML = roles.map((r) => `<option value="${U.escapeHtml(r)}">${U.escapeHtml(r)}</option>`).join('');
+      }
+
+      orgTypeEl.addEventListener('change', refreshOrgAndRoles);
+      orgSelectEl.addEventListener('change', () => {
+        orgCustomEl.classList.toggle('hidden', orgSelectEl.value !== '__NEW__');
+      });
+      refreshOrgAndRoles();
+
+      document.getElementById('userRegForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        alertEl.classList.add('hidden');
+        const isNewOrg = orgSelectEl.value === '__NEW__';
+        if (isNewOrg && !orgCustomEl.value.trim()) {
+          alertEl.className = 'alert alert-danger';
+          alertEl.textContent = 'Please enter the new organization name.';
+          return;
+        }
+        const res = PRISM.Auth.registerUser({
+          fullName: document.getElementById('regFullName').value,
+          email: document.getElementById('regEmail').value,
+          mobile: document.getElementById('regMobile').value,
+          orgType: orgTypeEl.value,
+          orgId: isNewOrg ? null : orgSelectEl.value,
+          orgName: isNewOrg ? orgCustomEl.value : '',
+          designation: document.getElementById('regDesignation').value,
+          role: roleEl.value,
+          password: document.getElementById('regPassword').value,
+          confirmPassword: document.getElementById('regConfirmPassword').value
+        });
+        if (!res.ok) {
+          alertEl.className = 'alert alert-danger';
+          alertEl.textContent = res.error;
+          return;
+        }
+        alertEl.className = 'alert alert-success';
+        alertEl.innerHTML = `Account created for <strong>${U.escapeHtml(res.user.email)}</strong> (${U.escapeHtml(res.user.role)}). <a href="login.html" style="font-weight:700;margin-left:6px;">Proceed to Login →</a>`;
+        e.target.reset();
+        refreshOrgAndRoles();
+      });
+    })();
+  </script>
+</body>
+</html>
