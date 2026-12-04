@@ -1,12 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="PRISM Logo">
-  <defs>
-    <linearGradient id="prismGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#163A5F"/>
-      <stop offset="100%" stop-color="#16A6A1"/>
-    </linearGradient>
-  </defs>
-  <rect x="2" y="2" width="44" height="44" rx="11" fill="url(#prismGrad)"/>
-  <path d="M24 9L38 34H10L24 9Z" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>
-  <path d="M24 17V29M18 23H30" stroke="#7FE7E2" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="24" cy="9" r="2.2" fill="#FFFFFF"/>
+  <rect x="2" y="2" width="44" height="44" rx="10" fill="#7895B8"/>
+  <path d="M24 10L37 34H11L24 10Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M24 18V29M18.5 23.5H29.5" stroke="#8BAE98" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="24" cy="10" r="2" fill="#FFFFFF"/>
 </svg>

@@ -59,7 +59,7 @@
     'System Administrator': {
       category: 'Administrator',
       home: 'admin.html',
-      modules: ['dashboard', 'inventory', 'expiry', 'returns', 'marketplace', 'damage', 'quarantine', 'disposal', 'compliance', 'analytics', 'manufacturer', 'disposal-agency', 'admin'],
+      modules: ['dashboard', 'admin'],
       actions: ['*']
     }
   };

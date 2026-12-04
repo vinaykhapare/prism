@@ -58,7 +58,7 @@
               <strong>${U.escapeHtml(n.title)}</strong>
               <span class="badge ${n.read ? 'badge-neutral' : 'badge-info'}">${U.escapeHtml(n.category)}</span>
             </div>
-            <div style="margin:4px 0;color:#334155;">${U.escapeHtml(n.message)}</div>
+            <div style="margin:4px 0;color:var(--color-text);">${U.escapeHtml(n.message)}</div>
             <div class="flex-between text-muted" style="font-size:11.5px;">
               <span>${U.formatDateTime(n.createdAt)}</span>
               ${!n.read ? `<button type="button" class="btn btn-sm btn-outline" data-markread="${U.escapeHtml(n.id)}">Mark Read</button>` : '<span>Read</span>'}
@@ -71,7 +71,7 @@
           <div class="flex-gap">${filterPills}</div>
           <button type="button" class="btn btn-sm btn-secondary" id="notifMarkAllBtn">Mark All Read</button>
         </div>
-        <div style="border:1px solid #DCE3EC;border-radius:8px;max-height:380px;overflow-y:auto;">
+        <div style="border:1px solid var(--color-border);border-radius:8px;max-height:380px;overflow-y:auto;">
           ${listHtml}
         </div>
       `;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PRISM — Shared Application Shell, Navigation, Data Governance & Boot
+   PRISM — Shared Application Shell, Role-Based Navigation, Footer & Boot
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -7,20 +7,49 @@
   const PRISM = (global.PRISM = global.PRISM || {});
 
   const NAV_ITEMS = [
-    { section: 'Core Workspace', key: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: '📊' },
-    { section: 'Hospital & Stock', key: 'inventory', label: 'Inventory', href: 'inventory.html', icon: '💊' },
-    { section: 'Hospital & Stock', key: 'expiry', label: 'Expiry Monitoring', href: 'expiry-monitoring.html', icon: '⏳' },
-    { section: 'Hospital & Stock', key: 'returns', label: 'Manufacturer Returns', href: 'returns.html', icon: '↩️' },
-    { section: 'Hospital & Stock', key: 'marketplace', label: 'Marketplace', href: 'marketplace.html', icon: '🏥' },
-    { section: 'Safety & Disposal', key: 'damage', label: 'Damage Reports', href: 'damage-management.html', icon: '⚠️' },
-    { section: 'Safety & Disposal', key: 'quarantine', label: 'Quarantine (48h)', href: 'quarantine.html', icon: '🚧' },
-    { section: 'Safety & Disposal', key: 'disposal', label: 'Disposal & Certs', href: 'disposal.html', icon: '♻️' },
-    { section: 'Partner Portals', key: 'manufacturer', label: 'Manufacturer Portal', href: 'manufacturer.html', icon: '🏭' },
-    { section: 'Partner Portals', key: 'disposal-agency', label: 'Disposal Agency Portal', href: 'disposal-agency.html', icon: '🚛' },
-    { section: 'Governance', key: 'analytics', label: 'Financial Analytics', href: 'analytics.html', icon: '📈' },
-    { section: 'Governance', key: 'compliance', label: 'Compliance & Audit', href: 'compliance.html', icon: '📜' },
-    { section: 'Governance', key: 'admin', label: 'Administration', href: 'admin.html', icon: '⚙️' }
+    { section: 'Core Workspace', key: 'dashboard', label: 'Dashboard', href: 'dashboard.html', icon: 'dashboard' },
+    { section: 'Inventory & Stock', key: 'inventory', label: 'Inventory', href: 'inventory.html', icon: 'inventory' },
+    { section: 'Inventory & Stock', key: 'expiry', label: 'Expiry Monitoring', href: 'expiry-monitoring.html', icon: 'expiry' },
+    { section: 'Inventory & Stock', key: 'returns', label: 'Manufacturer Returns', href: 'returns.html', icon: 'returns' },
+    { section: 'Inventory & Stock', key: 'marketplace', label: 'Marketplace', href: 'marketplace.html', icon: 'marketplace' },
+    { section: 'Safety & Disposal', key: 'damage', label: 'Damage Reports', href: 'damage-management.html', icon: 'damage' },
+    { section: 'Safety & Disposal', key: 'quarantine', label: 'Quarantine (48h)', href: 'quarantine.html', icon: 'quarantine' },
+    { section: 'Safety & Disposal', key: 'disposal', label: 'Disposal & Certs', href: 'disposal.html', icon: 'disposal' },
+    { section: 'Partner Portals', key: 'manufacturer', label: 'Manufacturer Portal', href: 'manufacturer.html', icon: 'manufacturer' },
+    { section: 'Partner Portals', key: 'disposal-agency', label: 'Disposal Agency Portal', href: 'disposal-agency.html', icon: 'disposal-agency' },
+    { section: 'Analytics & Audit', key: 'analytics', label: 'Financial Analytics', href: 'analytics.html', icon: 'analytics' },
+    { section: 'Analytics & Audit', key: 'compliance', label: 'Compliance & Audit', href: 'compliance.html', icon: 'compliance' },
+    { section: 'System Administration', key: 'admin', label: 'Administration', href: 'admin.html', icon: 'admin', adminOnly: true }
   ];
+
+  function resolveSectionLabel(item, user) {
+    if (user.orgType === 'Manufacturer') {
+      if (item.key === 'manufacturer' || item.key === 'returns') return 'Manufacturer Operations';
+    } else if (user.orgType === 'Disposal Agency') {
+      if (item.key === 'disposal-agency' || item.key === 'disposal') return 'Disposal Operations';
+    }
+    return item.section;
+  }
+
+  function getSidebarSectionsForUser(user) {
+    const sections = [];
+    const sectionMap = {};
+
+    NAV_ITEMS.forEach((item) => {
+      if (item.adminOnly && user.role !== 'System Administrator') return;
+      if (user.role === 'System Administrator' && item.key !== 'dashboard' && item.key !== 'admin') return;
+      if (!PRISM.Auth.canAccessModule(item.key, user)) return;
+
+      const secName = resolveSectionLabel(item, user);
+      if (!sectionMap[secName]) {
+        sectionMap[secName] = [];
+        sections.push({ name: secName, items: sectionMap[secName] });
+      }
+      sectionMap[secName].push(item);
+    });
+
+    return sections;
+  }
 
   function updateNotificationBadge() {
     const badge = document.getElementById('prismNotifBadge');
@@ -28,65 +57,6 @@
     const count = PRISM.Notifications.getUnreadCount();
     badge.textContent = count > 99 ? '99+' : String(count);
     badge.classList.toggle('hidden', count === 0);
-  }
-
-  function openDataManagementModal() {
-    const U = PRISM.Utils;
-    U.openModal({
-      title: 'Browser Storage & Demo Data Governance',
-      size: 'md',
-      bodyHtml: `
-        <div class="alert alert-info">
-          <span>All PRISM state is stored locally in your browser's <code>localStorage</code> and <code>IndexedDB</code>. No external server or database is connected.</span>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Export Complete Application State (JSON)</label>
-          <button type="button" class="btn btn-primary" id="dmExportBtn">Export JSON Backup</button>
-        </div>
-        <hr style="border:none;border-top:1px solid #DCE3EC;margin:14px 0;">
-        <div class="form-group">
-          <label class="form-label">Import PRISM State from JSON File</label>
-          <input type="file" id="dmImportInput" accept=".json,application/json" class="form-control" />
-          <span class="form-hint">JSON schema is validated before replacing existing localStorage data.</span>
-        </div>
-        <hr style="border:none;border-top:1px solid #DCE3EC;margin:14px 0;">
-        <div class="form-group">
-          <label class="form-label">Reset Demonstration Dataset</label>
-          <button type="button" class="btn btn-danger" id="dmResetBtn">Reset All Demo Data to Defaults</button>
-        </div>
-      `,
-      onRender: ({ body, close }) => {
-        body.querySelector('#dmExportBtn').addEventListener('click', () => {
-          PRISM.Storage.exportJSON();
-          U.showToast('JSON backup exported.', 'success');
-        });
-        body.querySelector('#dmImportInput').addEventListener('change', (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            const res = PRISM.Storage.importJSON(reader.result);
-            if (res.ok) {
-              U.showToast('Application data imported successfully. Reloading...', 'success');
-              close();
-              setTimeout(() => global.location.reload(), 600);
-            } else {
-              U.showToast(res.error || 'Import failed.', 'error');
-            }
-          };
-          reader.readAsText(file);
-        });
-        body.querySelector('#dmResetBtn').addEventListener('click', () => {
-          U.confirmDialog('Reset all inventory, requests, logs, and demo records back to initial defaults?', () => {
-            PRISM.Storage.resetDemoData();
-            U.showToast('Demo data reset complete. Reloading...', 'success');
-            close();
-            setTimeout(() => global.location.reload(), 600);
-          }, 'Confirm Data Reset');
-        });
-      },
-      buttons: [{ label: 'Close', className: 'btn btn-outline', onClick: ({ close }) => close() }]
-    });
   }
 
   function initShell(options) {
@@ -101,31 +71,42 @@
 
     const user = authResult.user;
     const shell = document.getElementById('appShell');
+    const roleCfg = PRISM.Auth.getRoleConfig(user.role);
+    const homeHref = PRISM.Auth.getHomePageForUser(user);
+
+    if (authResult.unauthorized) {
+      if (shell) {
+        shell.innerHTML = `
+          <div class="main-wrap" style="margin-left:0;">
+            <main class="main-content" id="pageContent">
+              <div class="card">
+                <div class="card-body">
+                  <div class="alert alert-danger">
+                    <div>
+                      <strong>Access Restricted:</strong> Your current role (<strong>${U.escapeHtml(user.role)}</strong>) does not have permission to view <strong>${U.escapeHtml(opts.pageTitle || 'this page')}</strong>. Redirecting to your authorized workspace...
+                    </div>
+                  </div>
+                  <a href="${U.escapeHtml(homeHref)}" class="btn btn-primary">Return to My Dashboard</a>
+                </div>
+              </div>
+            </main>
+            ${U.getFooterHtml()}
+          </div>
+        `;
+      }
+      return authResult;
+    }
+
     if (!shell) return authResult;
 
     const currentPage = opts.pageTitle || 'Dashboard';
-    const roleCfg = PRISM.Auth.getRoleConfig(user.role);
-    const allowedModules = user.role === 'System Administrator'
-      ? NAV_ITEMS.map((i) => i.key)
-      : (roleCfg.modules || ['dashboard']);
-
-    // Group visible nav items by section
-    const sections = [];
-    const sectionMap = {};
-    NAV_ITEMS.forEach((item) => {
-      if (!allowedModules.includes(item.key)) return;
-      if (!sectionMap[item.section]) {
-        sectionMap[item.section] = [];
-        sections.push({ name: item.section, items: sectionMap[item.section] });
-      }
-      sectionMap[item.section].push(item);
-    });
+    const sections = getSidebarSectionsForUser(user);
 
     const navHtml = sections.map((sec) => `
       <div class="nav-section-title">${U.escapeHtml(sec.name)}</div>
       ${sec.items.map((item) => `
         <a href="${U.escapeHtml(item.href)}" class="nav-link ${item.key === opts.moduleKey ? 'active' : ''}">
-          <span class="nav-icon" aria-hidden="true">${item.icon}</span>
+          <span class="nav-icon" aria-hidden="true">${U.icon(item.icon)}</span>
           <span class="nav-label">${U.escapeHtml(item.label)}</span>
         </a>
       `).join('')}
@@ -156,24 +137,25 @@
         <div class="sidebar-footer">
           <div class="sidebar-footer-info">
             <div><strong>${U.escapeHtml(user.orgName)}</strong></div>
-            <div style="opacity:0.8;">Frontend Demo · LocalStorage</div>
+            <div>${U.escapeHtml(user.role)}</div>
           </div>
         </div>
       </aside>
       <div class="main-wrap">
         <header class="topbar no-print">
           <div class="topbar-left">
-            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle navigation">☰</button>
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle navigation" aria-label="Toggle navigation">
+              ${U.icon('menu')}
+            </button>
             <nav class="breadcrumb" aria-label="Breadcrumb">
-              <a href="${U.escapeHtml(roleCfg.home || 'dashboard.html')}">PRISM</a>
+              <a href="${U.escapeHtml(homeHref)}">PRISM</a>
               <span>/</span>
               <strong>${U.escapeHtml(currentPage)}</strong>
             </nav>
           </div>
           <div class="topbar-right">
-            <button type="button" class="btn btn-sm btn-outline" id="openDataGovBtn" title="Export, Import, or Reset Demo Data">💾 Data</button>
             <button type="button" class="icon-btn" id="notifTriggerBtn" title="Notifications" aria-label="Notifications">
-              🔔
+              ${U.icon('bell')}
               <span class="icon-btn-badge hidden" id="prismNotifBadge">0</span>
             </button>
             <button type="button" class="profile-trigger" id="profileMenuBtn">
@@ -182,7 +164,7 @@
                 <span class="profile-name">${U.escapeHtml(user.fullName)}</span><br />
                 <span class="profile-role">${U.escapeHtml(user.role)}</span>
               </span>
-              <span style="font-size:11px;color:#64748B;">▾</span>
+              <span aria-hidden="true">${U.icon('chevron-down', 'icon-sm')}</span>
             </button>
             <div class="dropdown-panel profile-menu hidden" id="profileDropdown">
               <div class="dropdown-header">
@@ -191,41 +173,39 @@
                   <div class="text-muted" style="font-weight:400;font-size:11.5px;">${U.escapeHtml(user.email)}</div>
                 </div>
               </div>
-              <div style="padding:8px 14px;font-size:12px;color:#475569;border-bottom:1px solid #DCE3EC;">
+              <div class="dropdown-meta">
                 <div><strong>Org:</strong> ${U.escapeHtml(user.orgName)}</div>
                 <div><strong>Role:</strong> ${U.escapeHtml(user.role)}</div>
               </div>
-              <button type="button" class="menu-action" id="menuGoLanding">🏠 Landing Page</button>
-              <button type="button" class="menu-action" id="menuSwitchAccount">🔁 Switch Demo Role</button>
-              <button type="button" class="menu-action" id="menuDataGov">💾 Export / Import / Reset</button>
-              <button type="button" class="menu-action" id="menuLogoutBtn" style="color:#B91C1C;font-weight:600;">🚪 Sign Out</button>
+              <button type="button" class="menu-action" id="menuGoLanding">${U.icon('home', 'icon-sm')}<span>Landing Page</span></button>
+              <button type="button" class="menu-action" id="menuSwitchAccount">${U.icon('switch', 'icon-sm')}<span>Switch Demo Role</span></button>
+              <button type="button" class="menu-action menu-action-danger" id="menuLogoutBtn">${U.icon('logout', 'icon-sm')}<span>Sign Out</span></button>
             </div>
           </div>
         </header>
         <div class="sim-banner no-print">
-          <span><strong>Simulated Frontend Demo:</strong> Workflows, role checks, and disposal certificates run locally in browser storage without a backend server or legal regulatory integration.</span>
+          <span><strong>Simulated Frontend Demo:</strong> Workflows, role checks, and disposal certificates run locally in browser storage without a backend server.</span>
           <span class="mono" style="font-size:11.5px;">Role: ${U.escapeHtml(user.role)}</span>
         </div>
         <main class="main-content" id="pageContent"></main>
+        ${U.getFooterHtml()}
       </div>
     `;
 
     const newPageContent = document.getElementById('pageContent');
-    if (authResult.unauthorized) {
-      newPageContent.innerHTML = `
-        <div class="card">
-          <div class="card-body">
-            <div class="alert alert-danger">
-              <div>
-                <strong>Access Restricted (Demo Role Check):</strong> Your current role (<strong>${U.escapeHtml(user.role)}</strong>) does not have permission to view <strong>${U.escapeHtml(currentPage)}</strong>.
-              </div>
-            </div>
-            <a href="${U.escapeHtml(roleCfg.home || 'dashboard.html')}" class="btn btn-primary">Return to My Dashboard</a>
-          </div>
-        </div>
-      `;
-    } else {
-      newPageContent.innerHTML = preservedContent;
+    newPageContent.innerHTML = preservedContent;
+
+    // Show notice if redirected from an unauthorized direct URL access
+    const params = new URLSearchParams(global.location.search);
+    const deniedModule = params.get('denied');
+    if (deniedModule) {
+      U.showToast(`Access restricted: "${deniedModule}" is not available for role ${user.role}.`, 'warning');
+      if (global.history && typeof global.history.replaceState === 'function') {
+        params.delete('denied');
+        const nextQs = params.toString();
+        const nextUrl = global.location.pathname + (nextQs ? '?' + nextQs : '');
+        global.history.replaceState({}, '', nextUrl);
+      }
     }
 
     // Wire shell interactions
@@ -243,9 +223,6 @@
       PRISM.Notifications.openNotificationsModal();
     });
 
-    const dataGovBtn = document.getElementById('openDataGovBtn');
-    dataGovBtn.addEventListener('click', openDataManagementModal);
-
     const profileBtn = document.getElementById('profileMenuBtn');
     const profileDropdown = document.getElementById('profileDropdown');
     profileBtn.addEventListener('click', (e) => {
@@ -253,7 +230,7 @@
       profileDropdown.classList.toggle('hidden');
     });
     document.addEventListener('click', (e) => {
-      if (!profileDropdown.contains(e.target) && e.target !== profileBtn) {
+      if (!profileDropdown.contains(e.target) && !profileBtn.contains(e.target)) {
         profileDropdown.classList.add('hidden');
       }
     });
@@ -265,10 +242,6 @@
       PRISM.Storage.clearSession();
       global.location.href = 'login.html';
     });
-    document.getElementById('menuDataGov').addEventListener('click', () => {
-      profileDropdown.classList.add('hidden');
-      openDataManagementModal();
-    });
     document.getElementById('menuLogoutBtn').addEventListener('click', () => {
       PRISM.Auth.logout();
     });
@@ -278,8 +251,9 @@
   }
 
   PRISM.App = {
+    NAV_ITEMS,
+    getSidebarSectionsForUser,
     initShell,
-    updateNotificationBadge,
-    openDataManagementModal
+    updateNotificationBadge
   };
 })(window);

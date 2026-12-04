@@ -8,6 +8,28 @@
 
   const PRISM = (global.PRISM = global.PRISM || {});
 
+  const PAGE_MODULE_MAP = {
+    'dashboard.html': 'dashboard',
+    'inventory.html': 'inventory',
+    'expiry-monitoring.html': 'expiry',
+    'returns.html': 'returns',
+    'marketplace.html': 'marketplace',
+    'damage-management.html': 'damage',
+    'quarantine.html': 'quarantine',
+    'disposal.html': 'disposal',
+    'manufacturer.html': 'manufacturer',
+    'disposal-agency.html': 'disposal-agency',
+    'analytics.html': 'analytics',
+    'compliance.html': 'compliance',
+    'admin.html': 'admin'
+  };
+
+  function resolveModuleKeyFromLocation() {
+    const path = (global.location && global.location.pathname) || '';
+    const file = path.split('/').pop().toLowerCase();
+    return PAGE_MODULE_MAP[file] || null;
+  }
+
   function getCurrentUser() {
     const sess = PRISM.Storage.getSession();
     if (!sess || !sess.userId) return null;
@@ -33,9 +55,23 @@
   function canAccessModule(moduleKey, user) {
     const u = user || getCurrentUser();
     if (!u) return false;
-    if (u.role === 'System Administrator') return true;
+    if (moduleKey === 'admin') {
+      return u.role === 'System Administrator';
+    }
+    if (u.role === 'System Administrator') {
+      return moduleKey === 'dashboard' || moduleKey === 'admin';
+    }
     const cfg = getRoleConfig(u.role);
     return Array.isArray(cfg.modules) && cfg.modules.includes(moduleKey);
+  }
+
+  function getHomePageForUser(user) {
+    const u = user || getCurrentUser();
+    if (!u) return 'login.html';
+    const cfg = getRoleConfig(u.role);
+    const home = cfg.home || 'dashboard.html';
+    const homeModule = PAGE_MODULE_MAP[home] || 'dashboard';
+    return canAccessModule(homeModule, u) ? home : 'dashboard.html';
   }
 
   function canPerform(actionKey, user) {
@@ -269,20 +305,28 @@
     PRISM.Storage.init();
     const user = getCurrentUser();
     if (!user) {
-      global.location.href = 'login.html?reason=auth';
+      global.location.replace('login.html?reason=auth');
       return null;
     }
-    if (moduleKey && !canAccessModule(moduleKey, user)) {
-      return { unauthorized: true, user };
+    const effectiveKey = moduleKey || resolveModuleKeyFromLocation();
+    if (effectiveKey && !canAccessModule(effectiveKey, user)) {
+      const homePage = getHomePageForUser(user);
+      const currentFile = ((global.location && global.location.pathname) || '').split('/').pop().toLowerCase();
+      if (homePage && currentFile !== homePage.toLowerCase()) {
+        global.location.replace(`${homePage}?denied=${encodeURIComponent(effectiveKey)}`);
+      }
+      return { unauthorized: true, user, redirectTo: homePage, deniedModule: effectiveKey };
     }
     return { unauthorized: false, user };
   }
 
   PRISM.Auth = {
+    PAGE_MODULE_MAP,
     getCurrentUser,
     getRoleConfig,
     canAccessModule,
     canPerform,
+    getHomePageForUser,
     login,
     logout,
     registerOrganization,

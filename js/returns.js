@@ -262,7 +262,7 @@
 
     const docsHtml = (r.supportingDocs || []).length === 0
       ? '<span class="text-muted">No documents attached.</span>'
-      : r.supportingDocs.map((d) => `<button type="button" class="btn btn-sm btn-outline" data-preview-doc="${U.escapeHtml(d.id)}">📄 ${U.escapeHtml(d.name)}</button>`).join(' ');
+      : r.supportingDocs.map((d) => `<button type="button" class="btn btn-sm btn-outline" data-preview-doc="${U.escapeHtml(d.id)}">${U.icon('file', 'icon-sm')} ${U.escapeHtml(d.name)}</button>`).join(' ');
 
     const timelineHtml = (r.timeline || []).map((t) => `
       <div class="timeline-item">

@@ -89,15 +89,6 @@
     return state;
   }
 
-  function resetDemoData() {
-    memoryState = PRISM.DemoData.buildInitialState();
-    saveState(memoryState);
-    if (PRISM.ExpiryEngine && typeof PRISM.ExpiryEngine.refreshAll === 'function') {
-      PRISM.ExpiryEngine.refreshAll();
-    }
-    return memoryState;
-  }
-
   function exportJSON() {
     const state = getState();
     const payload = {
@@ -114,39 +105,6 @@
       newValue: filename,
       relatedId: 'EXPORT'
     });
-  }
-
-  function importJSON(jsonText) {
-    let parsed;
-    try {
-      parsed = JSON.parse(jsonText);
-    } catch (e) {
-      return { ok: false, error: 'Invalid JSON syntax.' };
-    }
-    const candidate = parsed && parsed.data ? parsed.data : parsed;
-    if (!validateStateShape(candidate)) {
-      return { ok: false, error: 'JSON does not match the required PRISM data schema.' };
-    }
-    if (!candidate.marketplaceTransactions) candidate.marketplaceTransactions = [];
-    if (!candidate.rolePermissions) {
-      candidate.rolePermissions = JSON.parse(JSON.stringify(PRISM.DemoData.DEFAULT_ROLE_PERMISSIONS));
-    }
-    if (!candidate.settings) {
-      candidate.settings = PRISM.DemoData.buildInitialState().settings;
-    }
-    memoryState = candidate;
-    saveState(memoryState);
-    if (PRISM.ExpiryEngine && typeof PRISM.ExpiryEngine.refreshAll === 'function') {
-      PRISM.ExpiryEngine.refreshAll();
-    }
-    appendAuditLog({
-      action: 'Data Imported (JSON)',
-      module: 'Compliance',
-      previousValue: 'Previous browser state',
-      newValue: 'Imported JSON snapshot',
-      relatedId: 'IMPORT'
-    });
-    return { ok: true };
   }
 
   function getSession() {
@@ -231,9 +189,7 @@
     getState,
     saveState,
     updateState,
-    resetDemoData,
     exportJSON,
-    importJSON,
     getSession,
     setSession,
     clearSession,

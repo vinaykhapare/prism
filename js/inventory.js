@@ -138,13 +138,13 @@
       tbody.innerHTML = pageRows.map((item) => {
         const totalVal = (Number(item.quantity) || 0) * (Number(item.unitPrice) || 0);
         const daysLabel = item.daysRemaining < 0
-          ? `<span style="color:#B91C1C;font-weight:700;">Expired (${Math.abs(item.daysRemaining)}d ago)</span>`
+          ? `<span class="text-danger" style="font-weight:700;">Expired (${Math.abs(item.daysRemaining)}d ago)</span>`
           : `${item.daysRemaining}d left`;
 
         return `
           <tr>
             <td>
-              <span class="mono" style="font-size:11.5px;color:#5A6B7F;">${U.escapeHtml(item.id)}</span><br>
+              <span class="mono text-muted" style="font-size:11.5px;">${U.escapeHtml(item.id)}</span><br>
               <strong>${U.escapeHtml(item.productName)}</strong><br>
               <span class="text-muted" style="font-size:11.5px;">${U.escapeHtml(item.category)}</span>
             </td>
@@ -188,9 +188,9 @@
       pagBar.innerHTML = `
         <span>Showing ${total === 0 ? 0 : startIdx + 1}–${Math.min(startIdx + PAGE_SIZE, total)} of ${total} record(s)</span>
         <div class="pagination-controls">
-          <button type="button" class="btn btn-sm btn-outline" id="invPrevPage" ${currentPage <= 1 ? 'disabled' : ''}>← Prev</button>
+          <button type="button" class="btn btn-sm btn-outline" id="invPrevPage" ${currentPage <= 1 ? 'disabled' : ''}>${U.icon('arrow-left', 'icon-sm')} Prev</button>
           <span>Page ${currentPage} of ${totalPages}</span>
-          <button type="button" class="btn btn-sm btn-outline" id="invNextPage" ${currentPage >= totalPages ? 'disabled' : ''}>Next →</button>
+          <button type="button" class="btn btn-sm btn-outline" id="invNextPage" ${currentPage >= totalPages ? 'disabled' : ''}>Next ${U.icon('arrow-right', 'icon-sm')}</button>
         </div>
       `;
       pagBar.querySelector('#invPrevPage')?.addEventListener('click', () => {
@@ -555,7 +555,7 @@
           <strong>${U.escapeHtml(h.action)}</strong>
           <span class="text-muted" style="font-size:11.5px;">${U.formatDateTime(h.timestamp)}</span>
         </div>
-        <div style="font-size:12.5px;color:#334155;">${U.escapeHtml(h.details)}</div>
+        <div style="font-size:12.5px;color:var(--color-text);">${U.escapeHtml(h.details)}</div>
       </div>
     `).join('');
 
@@ -567,7 +567,7 @@
           <div><div class="text-muted" style="font-size:11.5px;">Inventory ID</div><strong class="mono">${U.escapeHtml(item.id)}</strong></div>
           <div><div class="text-muted" style="font-size:11.5px;">Batch Number</div><strong class="mono">${U.escapeHtml(item.batchNumber)}</strong></div>
           <div><div class="text-muted" style="font-size:11.5px;">Manufacturer</div><strong>${U.escapeHtml(item.manufacturer)}</strong></div>
-          <div><div class="text-muted" style="font-size:11.5px;">Mfg / Expiry</div><strong>${U.formatDate(item.mfgDate)} → ${U.formatDate(item.expiryDate)}</strong></div>
+          <div><div class="text-muted" style="font-size:11.5px;">Mfg / Expiry</div><strong>${U.formatDate(item.mfgDate)} to ${U.formatDate(item.expiryDate)}</strong></div>
           <div><div class="text-muted" style="font-size:11.5px;">Quantity / Unit Price</div><strong>${item.quantity} units @ ${U.formatCurrency(item.unitPrice)}</strong></div>
           <div><div class="text-muted" style="font-size:11.5px;">Assigned Queue</div><strong>${U.escapeHtml(item.queueType || '—')}</strong></div>
         </div>
@@ -631,7 +631,7 @@
               <td><strong>${U.escapeHtml(item.productName)}</strong><br><span class="mono text-muted" style="font-size:11.5px;">${U.escapeHtml(item.batchNumber)}</span></td>
               <td>${U.escapeHtml(item.manufacturer)}</td>
               <td>${U.formatDate(item.expiryDate)}</td>
-              <td>${item.daysRemaining < 0 ? `<strong style="color:#B91C1C;">${item.daysRemaining} days</strong>` : `<strong>${item.daysRemaining} days</strong>`}</td>
+              <td>${item.daysRemaining < 0 ? `<strong class="text-danger">${item.daysRemaining} days</strong>` : `<strong>${item.daysRemaining} days</strong>`}</td>
               <td>${U.statusBadge(item.expiryBand)}</td>
               <td>${item.quantity} (${U.formatCurrency(val)})</td>
               <td>

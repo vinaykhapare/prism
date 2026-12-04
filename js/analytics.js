@@ -170,7 +170,7 @@
           labels: ['180-Day Risk', '90-Day Risk', '30-Day Risk', 'Actual Expired Loss'],
           datasets: [{
             data: [m.risk180Value, m.risk90Value, m.risk30Value, m.actualExpiredLoss],
-            backgroundColor: ['#0369A1', '#F59E0B', '#EF4444', '#7F1D1D']
+            backgroundColor: ['#7895B8', '#C4A47C', '#B87A7A', '#8C5252']
           }]
         },
         options: { responsive: true, maintainAspectRatio: false }
@@ -185,7 +185,7 @@
           datasets: [{
             label: 'Active Value (₹)',
             data: mfgLabels.map((k) => m.byManufacturer[k]),
-            backgroundColor: '#163A5F'
+            backgroundColor: '#7895B8'
           }]
         },
         options: { responsive: true, maintainAspectRatio: false }
@@ -200,7 +200,7 @@
           datasets: [{
             label: 'Return Request Value (₹)',
             data: monthlyRet.values.length ? monthlyRet.values : [0],
-            backgroundColor: '#16A6A1'
+            backgroundColor: '#8BAE98'
           }]
         },
         options: { responsive: true, maintainAspectRatio: false }
@@ -215,7 +215,7 @@
           datasets: [{
             label: 'Disposal Value (₹)',
             data: monthlyDisp.values.length ? monthlyDisp.values : [0],
-            backgroundColor: '#B91C1C'
+            backgroundColor: '#9B4343'
           }]
         },
         options: { responsive: true, maintainAspectRatio: false }
@@ -229,7 +229,7 @@
           datasets: [{
             label: 'Amount (₹)',
             data: [m.recoveredReturns, m.recoveredMarketplace, m.netLossPrevented, m.projectedExpiryLoss, m.actualExpiredLoss],
-            backgroundColor: ['#16A6A1', '#0EA5E9', '#15803D', '#F59E0B', '#B91C1C']
+            backgroundColor: ['#8BAE98', '#7895B8', '#5E856D', '#B6915E', '#9B4343']
           }]
         },
         options: { responsive: true, maintainAspectRatio: false }
@@ -243,7 +243,7 @@
           labels: stLabels,
           datasets: [{
             data: stLabels.map((k) => m.statusCounts[k]),
-            backgroundColor: ['#15803D', '#0369A1', '#6D28D9', '#D97706', '#B91C1C', '#16A6A1', '#64748B', '#0F172A']
+            backgroundColor: ['#8BAE98', '#7895B8', '#64748B', '#B6915E', '#9B4343', '#A3B8CE', '#A8C3B2', '#475569']
           }]
         },
         options: { responsive: true, maintainAspectRatio: false }

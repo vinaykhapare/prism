@@ -126,9 +126,9 @@
       }
       let contentHtml = '';
       if (rec.type === 'application/pdf') {
-        contentHtml = `<iframe src="${rec.dataUrl}" style="width:100%;height:420px;border:1px solid #DCE3EC;border-radius:6px;" title="${U.escapeHtml(rec.name)}"></iframe>`;
+        contentHtml = `<iframe src="${rec.dataUrl}" style="width:100%;height:420px;border:1px solid var(--color-border);border-radius:6px;" title="${U.escapeHtml(rec.name)}"></iframe>`;
       } else {
-        contentHtml = `<div style="text-align:center;"><img src="${rec.dataUrl}" alt="${U.escapeHtml(rec.name)}" style="max-width:100%;max-height:420px;border-radius:6px;border:1px solid #DCE3EC;" /></div>`;
+        contentHtml = `<div style="text-align:center;"><img src="${rec.dataUrl}" alt="${U.escapeHtml(rec.name)}" style="max-width:100%;max-height:420px;border-radius:6px;border:1px solid var(--color-border);" /></div>`;
       }
       U.openModal({
         title: `Evidence Preview — ${rec.name}`,

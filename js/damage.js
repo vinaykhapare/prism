@@ -45,7 +45,7 @@
               <td>${d.quantity} units</td>
               <td>${U.escapeHtml(d.damageType)}</td>
               <td>${U.escapeHtml(d.reportedBy)}<br><span class="text-muted" style="font-size:11.5px;">${U.formatDateTime(d.reportedAt)}</span></td>
-              <td>${evCount > 0 ? `<button type="button" class="btn btn-sm btn-outline" data-ev="${U.escapeHtml(d.id)}">📎 View (${evCount})</button>` : '<span class="text-muted">None</span>'}</td>
+              <td>${evCount > 0 ? `<button type="button" class="btn btn-sm btn-outline" data-ev="${U.escapeHtml(d.id)}">${U.icon('paperclip', 'icon-sm')} View (${evCount})</button>` : '<span class="text-muted">None</span>'}</td>
               <td>${U.statusBadge(d.status)}</td>
               <td>
                 <div class="row-actions">
@@ -219,7 +219,7 @@
 
     const evHtml = (d.evidence || []).length === 0
       ? '<span class="text-muted">No supporting evidence uploaded.</span>'
-      : d.evidence.map((ev) => `<button type="button" class="btn btn-sm btn-outline" data-evid="${U.escapeHtml(ev.id)}">📎 ${U.escapeHtml(ev.name)}</button>`).join(' ');
+      : d.evidence.map((ev) => `<button type="button" class="btn btn-sm btn-outline" data-evid="${U.escapeHtml(ev.id)}">${U.icon('paperclip', 'icon-sm')} ${U.escapeHtml(ev.name)}</button>`).join(' ');
 
     U.openModal({
       title: `Damage Report — ${d.id}`,

@@ -298,9 +298,9 @@
           <div class="certificate-watermark">
             SIMULATED DEMONSTRATION CERTIFICATE — GENERATED LOCALLY IN BROWSER FOR ACADEMIC/DEMO USE ONLY. NOT A LEGALLY VALID REGULATORY CERTIFICATE.
           </div>
-          <div class="flex-between mb-3" style="border-bottom:2px solid #163A5F;padding-bottom:12px;">
+          <div class="flex-between mb-3 certificate-header">
             <div>
-              <h2 style="margin:0;color:#163A5F;">CERTIFICATE OF PHARMACEUTICAL WASTE DISPOSAL</h2>
+              <h2 class="certificate-title">CERTIFICATE OF PHARMACEUTICAL WASTE DISPOSAL</h2>
               <div class="text-muted">PRISM · LSHCPS Medicine Expiry &amp; Safe Disposal</div>
             </div>
             <div class="text-right">
@@ -322,14 +322,14 @@
             <div><div class="text-muted" style="font-size:11.5px;">Issued Timestamp</div><strong>${U.formatDateTime(c.issuedAt)}</strong></div>
           </div>
 
-          <div style="border-top:1px solid #CBD5E1;padding-top:12px;font-size:12px;color:#475569;">
+          <div class="certificate-attestation">
             Attestation (Simulated): The pharmaceutical waste listed above was received, verified, and processed in this PRISM demonstration workflow.
           </div>
         </div>
       `,
       buttons: [
         {
-          label: '🖨️ Print Certificate',
+          label: 'Print Certificate',
           className: 'btn btn-secondary',
           onClick: () => global.print()
         },

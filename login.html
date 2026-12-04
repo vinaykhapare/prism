@@ -10,74 +10,78 @@
   <link rel="stylesheet" href="css/responsive.css" />
 </head>
 <body class="auth-page">
-  <div class="auth-card auth-card-wide">
-    <div class="flex-between mb-3">
-      <div class="landing-brand">
-        <img src="assets/images/prism-logo.svg" alt="PRISM Logo" width="36" height="36" />
+  <main class="auth-main">
+    <div class="auth-card auth-card-wide">
+      <div class="flex-between mb-3">
+        <div class="landing-brand">
+          <img src="assets/images/prism-logo.svg" alt="PRISM Logo" width="34" height="34" />
+          <div>
+            <div style="font-size:18px;font-weight:800;">PRISM Portal Login</div>
+            <div class="landing-brand-sub">LSHCPS | Medicine Expiry &amp; Safe Disposal</div>
+          </div>
+        </div>
+        <a href="index.html" class="btn btn-sm btn-outline">Home</a>
+      </div>
+
+      <div class="alert alert-warning">
+        <span><strong>Demo Authentication Notice:</strong> Login &amp; role access are simulated locally in your browser (<code>sessionStorage</code> / <code>localStorage</code>) and are not production-grade security.</span>
+      </div>
+
+      <div id="loginErrorBox" class="alert alert-danger hidden"></div>
+
+      <div class="grid-2" style="gap:24px;align-items:start;">
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address <span class="req">*</span></label>
+            <input type="email" id="loginEmail" class="form-control" placeholder="e.g., inv.manager@citycare.demo" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="loginRole">Role <span class="req">*</span></label>
+            <select id="loginRole" class="form-select" required>
+              <option value="">Select Role...</option>
+              <optgroup label="Hospital">
+                <option value="Inventory Manager">Inventory Manager</option>
+                <option value="Pharmacist">Pharmacist</option>
+                <option value="Store Staff">Store Staff</option>
+                <option value="Compliance Officer">Compliance Officer</option>
+              </optgroup>
+              <optgroup label="Manufacturer">
+                <option value="Return Manager">Return Manager</option>
+                <option value="Quality Inspector">Quality Inspector</option>
+              </optgroup>
+              <optgroup label="Disposal Agency">
+                <option value="Collection Operator">Collection Operator</option>
+                <option value="Disposal Facility Operator">Disposal Facility Operator</option>
+              </optgroup>
+              <optgroup label="Administrator">
+                <option value="System Administrator">System Administrator</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="flex-between mb-2">
+            <a href="forgot-password.html" style="font-size:12.5px;">Forgot Password?</a>
+            <span class="text-muted" style="font-size:12px;">Default Demo Pass: <code>Prism@123</code></span>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
+          <div style="margin-top:14px;text-align:center;font-size:12.5px;">
+            New here? <a href="register.html">Register User</a> · <a href="register-org.html">Register Organization</a>
+          </div>
+        </form>
+
         <div>
-          <div style="font-size:18px;font-weight:800;">PRISM Portal Login</div>
-          <div style="font-size:11.5px;color:#16A6A1;">LSHCPS | Medicine Expiry &amp; Safe Disposal</div>
+          <h4 style="margin-bottom:4px;">Quick-Fill Demo Role Credentials</h4>
+          <p class="text-muted" style="font-size:12px;margin-bottom:8px;">Click any stakeholder role below to auto-fill credentials (password: <code>Prism@123</code>).</p>
+          <div class="demo-cred-grid" id="demoCredGrid"></div>
         </div>
       </div>
-      <a href="index.html" class="btn btn-sm btn-outline">← Home</a>
     </div>
+  </main>
 
-    <div class="alert alert-warning">
-      <span><strong>Demo Authentication Notice:</strong> Login &amp; role access are simulated locally in your browser (<code>sessionStorage</code> / <code>localStorage</code>) and are not production-grade security.</span>
-    </div>
-
-    <div id="loginErrorBox" class="alert alert-danger hidden"></div>
-
-    <div class="grid-2" style="gap:24px;align-items:start;">
-      <form id="loginForm" novalidate>
-        <div class="form-group">
-          <label class="form-label" for="loginEmail">Email Address <span class="req">*</span></label>
-          <input type="email" id="loginEmail" class="form-control" placeholder="e.g., inv.manager@citycare.demo" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="loginPassword">Password <span class="req">*</span></label>
-          <input type="password" id="loginPassword" class="form-control" placeholder="Enter password" required />
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="loginRole">Role <span class="req">*</span></label>
-          <select id="loginRole" class="form-select" required>
-            <option value="">Select Role...</option>
-            <optgroup label="Hospital">
-              <option value="Inventory Manager">Inventory Manager</option>
-              <option value="Pharmacist">Pharmacist</option>
-              <option value="Store Staff">Store Staff</option>
-              <option value="Compliance Officer">Compliance Officer</option>
-            </optgroup>
-            <optgroup label="Manufacturer">
-              <option value="Return Manager">Return Manager</option>
-              <option value="Quality Inspector">Quality Inspector</option>
-            </optgroup>
-            <optgroup label="Disposal Agency">
-              <option value="Collection Operator">Collection Operator</option>
-              <option value="Disposal Facility Operator">Disposal Facility Operator</option>
-            </optgroup>
-            <optgroup label="Administrator">
-              <option value="System Administrator">System Administrator</option>
-            </optgroup>
-          </select>
-        </div>
-        <div class="flex-between mb-2">
-          <a href="forgot-password.html" style="font-size:12.5px;">Forgot Password?</a>
-          <span class="text-muted" style="font-size:12px;">Default Demo Pass: <code>Prism@123</code></span>
-        </div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
-        <div style="margin-top:14px;text-align:center;font-size:12.5px;">
-          New here? <a href="register.html">Register User</a> · <a href="register-org.html">Register Organization</a>
-        </div>
-      </form>
-
-      <div>
-        <h4 style="margin-bottom:4px;">Quick-Fill Demo Role Credentials</h4>
-        <p class="text-muted" style="font-size:12px;margin-bottom:8px;">Click any stakeholder role below to auto-fill credentials (password: <code>Prism@123</code>).</p>
-        <div class="demo-cred-grid" id="demoCredGrid"></div>
-      </div>
-    </div>
-  </div>
+  <div id="prismFooter"></div>
 
   <script src="js/utils.js"></script>
   <script src="js/data.js"></script>
@@ -86,6 +90,7 @@
   <script>
     (function () {
       const U = PRISM.Utils;
+      U.mountFooter('prismFooter');
       PRISM.Storage.init();
 
       const grid = document.getElementById('demoCredGrid');
@@ -99,9 +104,9 @@
         btn.type = 'button';
         btn.className = 'demo-cred-btn';
         btn.innerHTML = `
-          <div style="font-weight:700;color:#163A5F;">${U.escapeHtml(cred.role)}</div>
-          <div style="color:#16A6A1;font-size:11px;">${U.escapeHtml(cred.orgType)} · ${U.escapeHtml(cred.orgName)}</div>
-          <div class="mono" style="font-size:11px;color:#475569;margin-top:2px;">${U.escapeHtml(cred.email)}</div>
+          <div class="demo-cred-role">${U.escapeHtml(cred.role)}</div>
+          <div class="demo-cred-org">${U.escapeHtml(cred.orgType)} &middot; ${U.escapeHtml(cred.orgName)}</div>
+          <div class="demo-cred-email">${U.escapeHtml(cred.email)}</div>
         `;
         btn.addEventListener('click', () => {
           emailEl.value = cred.email;

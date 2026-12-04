@@ -326,7 +326,7 @@
                 const cfg = perms[roleName];
                 const modCheckboxes = allModules.map((m) => `
                   <label class="checkbox-inline" style="margin-right:8px;font-size:12px;">
-                    <input type="checkbox" data-role-mod="${U.escapeHtml(roleName)}" value="${U.escapeHtml(m)}" ${cfg.modules.includes(m) ? 'checked' : ''} ${roleName === 'System Administrator' ? 'disabled' : ''} />
+                    <input type="checkbox" data-role-mod="${U.escapeHtml(roleName)}" value="${U.escapeHtml(m)}" ${cfg.modules.includes(m) ? 'checked' : ''} ${(roleName === 'System Administrator' || m === 'admin') ? 'disabled' : ''} />
                     ${U.escapeHtml(m)}
                   </label>
                 `).join('');

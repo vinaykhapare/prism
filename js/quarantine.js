@@ -98,7 +98,7 @@
           const isOpen = ['Active', 'Overdue'].includes(q.status);
           const remMs = computeRemaining(q, state.settings);
           const timerHtml = isOpen
-            ? `<span class="mono q-timer" data-qid="${U.escapeHtml(q.id)}" style="font-weight:700;color:${remMs <= 0 ? '#B91C1C' : '#0369A1'};">${remMs <= 0 ? 'OVERDUE (' + U.formatDurationMs(remMs) + ')' : U.formatDurationMs(remMs)}</span>`
+            ? `<span class="mono q-timer ${remMs <= 0 ? 'text-danger' : 'text-primary'}" data-qid="${U.escapeHtml(q.id)}" style="font-weight:700;">${remMs <= 0 ? 'OVERDUE (' + U.formatDurationMs(remMs) + ')' : U.formatDurationMs(remMs)}</span>`
             : `<span class="text-muted">Closed ${U.formatDateTime(q.resolvedAt)}</span>`;
 
           const alertsLabel = (q.alertsSent || []).length > 0
@@ -147,7 +147,7 @@
         const q = state.quarantineRecords.find((x) => x.id === qid);
         if (!q) return;
         const remMs = computeRemaining(q, state.settings);
-        el.style.color = remMs <= 0 ? '#B91C1C' : '#0369A1';
+        el.className = `mono q-timer ${remMs <= 0 ? 'text-danger' : 'text-primary'}`;
         el.textContent = remMs <= 0 ? `OVERDUE (${U.formatDurationMs(remMs)})` : U.formatDurationMs(remMs);
         if (remMs <= 0 && q.status === 'Active') {
           q.status = 'Overdue';
